@@ -14,6 +14,7 @@ How any site in `entries/<who>/` is brought in line with new content. The `updat
 > - Explanation first: what a thing is comes before its demo or picture.
 > - Write outcomes, names and numbers plainly. No wordplay in place of facts. No job-seeking wording, no weaknesses or caveats.
 > - A fact usually lives in several places: the scene, the plain or all-facts view, `<noscript>`, meta description, `data-*` attributes, and counted phrases ("N projects", "N more"). Search for all of them.
+> - A hand-built set inside a scene (levels, cards, stops, lamps, medals) is a copy of the fact too. Add the item if the set takes it without new art; otherwise say it was left out.
 > - Do not edit inline `<script>` blocks: a Content-Security-Policy may pin their hash.
 >
-> Then load the changed part on desktop, phone and reduced motion, and check there are no console errors and nothing overflows. Refresh `shot.png` only if the first screen changed.
+> Then load the changed part on desktop, phone and reduced motion, and check there are no console errors and nothing overflows. For a scene `arena/walk.js` cannot reach, write a short script in `arena/shots/<who>/`. Refresh `shot.png` only if the first screen changed.

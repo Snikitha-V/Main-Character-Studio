@@ -91,6 +91,8 @@ const commands = {
     }
     await browser.close();
     if (SITES.some(w => u.sites[w].state === 'broken')) { u.state = 'broken'; save(u); process.exit(1); }
+    u.state = 'checked';
+    save(u);
     console.log('Screenshots in arena/shots/update/. Look at them, then run the Warden on changed sites.');
   },
   done() {
@@ -106,7 +108,12 @@ const commands = {
         const fresh = fs.existsSync(report) && fs.statSync(report).mtimeMs > u.started;
         const verdict = fresh && [...fs.readFileSync(report, 'utf8').matchAll(/PRODUCTION READY:\**\s*(YES|NO)\b/g)].pop();
         if (!verdict) blockers.push(`${w}: no Warden verdict for this update (warden: recheck ${w})`);
-        else if (verdict[1] !== 'YES') blockers.push(`${w}: Warden says NO-SHIP, see ${report}`);
+        else if (verdict[1] !== 'YES') {
+          blockers.push(`${w}: Warden says NO-SHIP, see ${report}`);
+          u.sites[w] = { ...s, state: 'broken', note: `Warden says NO-SHIP, see ${report}` };
+          u.state = 'broken';
+          save(u);
+        }
       }
     }
     if (blockers.length) die(`Not done:\n  ${blockers.join('\n  ')}`);

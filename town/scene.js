@@ -301,7 +301,7 @@ function dressing() {
     <circle r="22" cy="-6" fill="#fbfcff" stroke="#8d96c8" stroke-width="2"/><circle r="15" cy="-36" fill="#fbfcff" stroke="#8d96c8" stroke-width="2"/>
     <path d="M-15-28q15 7 30 0l-2 8q-13 5-26 0z" fill="#d6336c"/><path d="M-13-48h26M-8-49v-14h16v14" stroke="#2a1c2e" stroke-width="4" fill="#2a1c2e"/>
     <circle cx="-5" cy="-39" r="2" fill="#2a1c2e"/><circle cx="5" cy="-39" r="2" fill="#2a1c2e"/><path d="M0-35l13 3-13 2z" fill="#ff8a2a"/></g>`;
-  const post = `<g transform="translate(1350 930)"><path d="M0 0v-52" stroke="#5a3626" stroke-width="6" stroke-linecap="round"/>
+  const post = `<g transform="translate(1382 930)"><path d="M0 0v-52" stroke="#5a3626" stroke-width="6" stroke-linecap="round"/>
     <path d="M-30-52h52l8 8-8 8h-52z" fill="#f4e4c1" stroke="#6b3f33" stroke-width="2.500"/><text x="-4" y="-40" text-anchor="middle" font-size="11" font-weight="700" fill="#2a1c2e">this way</text>
     <path d="M-16 0h32" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`;
   return [[120, 938, 60], [700, 862, 70], [1190, 880, 90], [560, 604, 46], [1110, 800, 54], [300, 530, 40], [900, 640, 40], [1290, 930, 50], [760, 988, 80]].map(d => drift(...d)).join("")

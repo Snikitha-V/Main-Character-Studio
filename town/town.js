@@ -344,7 +344,7 @@ const entryFold = who => {
 const each = f => Object.keys(RIVALS).map(f).filter(Boolean);
 const orNone = (items, text) => (items.length ? items : [none(text)]);
 
-function board() {
+function updateBoard() {
   const u = state.update;
   const ask = none("To change the sites, tell Claude Code in this folder what is new, for example: “Update my portfolio: I won …”. To undo the latest one: “Roll back the last update”.");
   if (!u) return [none("No update yet."), ask];
@@ -359,7 +359,7 @@ function board() {
 }
 
 const DRAWERS = {
-  press: board,
+  press: updateBoard,
   archive: () => orNone(state.docs.map(d => fold(d, fileDoc("/arena/" + d))), "The drawers are empty."),
   loft: () => orNone(each(entryFold), "No designs up here yet."),
   cafe: () => orNone(each(entryFold), "No code yet. The espresso machine is warming."),
