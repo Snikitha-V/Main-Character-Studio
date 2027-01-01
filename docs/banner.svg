@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Main Character Studio. Five AI designers, one you, pick your plot.">
+<style>
+  .t{font-family:Georgia,'Times New Roman',serif;fill:#fff3d6}
+  .s{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .d{animation:glow 5s ease-in-out infinite}
+  .h{animation:turn 12s linear infinite;transform-origin:1030px 92px}
+  @keyframes glow{0%,100%{opacity:.55}12%{opacity:1}30%{opacity:.55}}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.d,.h{animation:none;opacity:1}}
+</style>
+<rect width="1200" height="360" rx="18" fill="#24163f"/>
+<g fill="#fff3d6" opacity=".7"><circle cx="60" cy="40" r="2"/><circle cx="240" cy="28" r="1.5"/><circle cx="470" cy="52" r="2"/><circle cx="700" cy="30" r="1.5"/><circle cx="860" cy="66" r="2"/><circle cx="1150" cy="44" r="2"/><circle cx="1120" cy="150" r="1.5"/></g>
+<path d="M990 60 1030 16 1070 60V360H990Z" fill="#3b2761"/>
+<circle cx="1030" cy="92" r="28" fill="#fff3d6"/>
+<path class="h" d="M1030 92V70" stroke="#24163f" stroke-width="4" stroke-linecap="round"/>
+<path d="M1030 92h15" stroke="#24163f" stroke-width="4" stroke-linecap="round"/>
+<text class="t" x="64" y="118" font-size="66" font-weight="700">Main Character Studio</text>
+<text class="s" x="66" y="162" font-size="23" fill="#d9c9ff">Five AI designers. One you. Pick your plot.</text>
+<g class="s" font-size="17" font-weight="700" text-anchor="middle" fill="#24163f">
+  <g class="d"><path d="M66 340V250a55 55 0 0 1 110 0v90Z" fill="#ff5c93"/><text x="121" y="300">Rani</text></g>
+  <g class="d" style="animation-delay:1s"><path d="M206 340V250a55 55 0 0 1 110 0v90Z" fill="#ffa23e"/><text x="261" y="300">Flip</text></g>
+  <g class="d" style="animation-delay:2s"><path d="M346 340V250a55 55 0 0 1 110 0v90Z" fill="#54d17a"/><text x="401" y="300">Patch</text></g>
+  <g class="d" style="animation-delay:3s"><path d="M486 340V250a55 55 0 0 1 110 0v90Z" fill="#4fd0e0"/><text x="541" y="300">Ma</text></g>
+  <g class="d" style="animation-delay:4s"><path d="M626 340V250a55 55 0 0 1 110 0v90Z" fill="#b48cff"/><text x="681" y="300" font-size="13">Scheherazade</text></g>
+</g>
+</svg>

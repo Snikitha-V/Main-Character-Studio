@@ -1,6 +1,6 @@
 # Third-party skills
 
-Everything under `.claude/skills/` is other people's work. Each folder keeps its licence. The root MIT licence covers the rest.
+Everything under `.claude/skills/` except `intake` is other people's work. Each folder keeps its licence. The root MIT licence covers the rest.
 
 | Skill | Source | Licence | Notes |
 |---|---|---|---|

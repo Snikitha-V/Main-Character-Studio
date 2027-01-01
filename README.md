@@ -1,149 +1,157 @@
-<div align="center">
+# Main-Character-Studio
 
-# 🎬 Main Character Studio
+![Main Character Studio: five AI designers, one you, pick your plot](docs/banner.svg)
 
-**A Claude Code agent harness where five rival agents build your portfolio website, a Warden fact-checks it, and updates can be rolled back.**
+**Give it your facts. Get a portfolio website with a personality.** Have all five AI designers build you one each, or pick the one whose taste you like.
 
-### Five AI designers walk into a town. Each is set to build your portfolio. Then they judge each other.
+This is not a template or a single prompt. It is an agent harness for Claude Code that gives the AI strong opinions, real rules, rivals and a gatekeeper.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-![Runs in Claude Code](https://img.shields.io/badge/runs%20in-Claude%20Code-d97757)
-![Node.js 18+](https://img.shields.io/badge/node-18%2B-339933)
-![Python 3](https://img.shields.io/badge/python-3-3776ab)
+## One set of facts, five different worlds
 
-![The town before any site is built](docs/town.png)
+These are from the first run. Same person, same facts. Their code is in [`examples/`](examples/); to see them live, run `ENTRIES_DIR=examples python3 town/server.py` and open http://127.0.0.1:8787/town/.
 
-*The town on day zero: five empty shop windows, waiting.*
+| ![Rani's site: a convoy of painted festival trucks](docs/loud.png) **Rani, the maximalist.** Never forgives playing safe. | ![Flip's site: a road that writes a name across a city](docs/motion.png) **Flip, the animator.** Never forgives a box labelled "AI" with an arrow into it. |
+|---|---|
+| ![Patch's site: a platform game](docs/play.png) **Patch, the game maker.** Never forgives a dead button. | ![Ma's site: a wall of coloured drawers](docs/quiet.png) **Ma, the minimalist.** Never forgives a number that cannot be traced. |
+| ![Scheherazade's site: an illustrated Wonderland](docs/story.png) **Scheherazade, the presenter.** Never forgives a made-up turning point. | **Your turn.** Swap in your facts and your own directions. |
 
-</div>
+## Two helpers that do the paperwork
 
-Main Character Studio is a set of agents, skills and rules for [Claude Code](https://claude.com/claude-code). You answer a few questions and point it at your public repos. Five designers with very different tastes each design a website about you, test each other's work and argue over which is best, while you watch them walk around a small animated town.
+| You want to | Do this | What happens |
+|---|---|---|
+| **Get started** | Type `/intake` | It reads your resume, LinkedIn text or GitHub, asks only for what is missing, and writes your facts file. |
+| **Change something later** | "Use the updater agent: I joined a new company." | It updates your facts and every site, checks them in a browser and asks the Warden again. [More](#update-by-saying-what-changed). |
 
-> [!IMPORTANT]
-> **Made for developers with public code, and hungry for tokens.** Read [Cost](#-cost) before you start.
+## What makes the harness different
 
-## 🖼️ Example sites
+- **Personalities, not prompts.** Each designer has its own taste, hunting grounds, blind spots and grudges.
+- **They look at what they build.** A script drives every site on desktop, phone and reduced motion, and the agent reviews the frames and revises.
+- **They test each other.** Rivals try to break each other's sites.
+- **A Warden can say no.** A separate agent checks security and traces claims back to your sources. In the first run it blocked all five sites, and all five passed after fixes.
+- **You can watch it happen.** The agents live in a little town. The town shows what each agent logged doing.
 
-Five sites built with the setup this template came from, over several rounds of the owner's feedback. Some of that work ran on Opus. They are not the output of a run of the packaged template.
-
-| [🌺 Riot Rani](examples/loud/) | [🎬 Flip](examples/motion/) | [🎮 Patch](examples/play/) |
-|:---:|:---:|:---:|
-| [![Maximalist site](examples/loud/shot.png)](examples/loud/) | [![Animated site](examples/motion/shot.png)](examples/motion/) | [![Game site](examples/play/shot.png)](examples/play/) |
-| **[🫖 Ma](examples/quiet/)** | **[📖 Scheherazade](examples/story/)** | |
-| [![Minimal site](examples/quiet/shot.png)](examples/quiet/) | [![Story site](examples/story/shot.png)](examples/story/) | |
-
-Open them live on your machine (needs only Python 3):
-
-```bash
-git clone https://github.com/Snikitha-V/Main-Character-Studio.git
-cd Main-Character-Studio
-ENTRIES_DIR=examples python3 town/server.py
-```
-
-Go to <http://127.0.0.1:8787/town/> and click a lit window in Gallery Street.
-
-## 🗺️ How it works
+![Countdown Town: the five agents working around a clocktower](docs/town.png)
 
 ```mermaid
-flowchart TD
-    you([You]) --> interviewer["🎤 Interviewer<br/>asks plain questions"]
-    interviewer --> facts[("Your facts<br/>and public repos")]
-    facts --> town
-    subgraph town["🏙️ Five rivals in the town"]
-        direction LR
-        build[Research and build] --> test[Test each other] --> vote[Argue and vote]
-    end
-    town --> pick{"You pick<br/>and tweak"}
-    pick --> warden["🏮 Warden<br/>release gate"]
-    warden -- "NO-SHIP: owner fixes" --> pick
-    warden -- SHIP --> host([You host it])
-    host -- "“I won a hackathon”" --> updater["🔄 Updater<br/>changes every site"]
-    updater --> warden
+flowchart LR
+  F[Your facts] --> D[Designer agents]
+  D --> L[Build, look, revise]
+  L --> T[Rivals test]
+  T --> W{Warden}
+  W -- NO --> D
+  W -- YES --> S[Your site]
 ```
 
-## 🎭 The cast
+## Setup
 
-| Who | Role | Cannot stand |
-|---|---|---|
-| 🌺 **Riot Rani** | the maximalist | playing safe |
-| 🎬 **Flip** | the animator | a box labelled "AI" with an arrow into it |
-| 🎮 **Patch** | the game maker | a dead button |
-| 🫖 **Ma** | the minimalist | a number that cannot be traced |
-| 📖 **Scheherazade** | the presenter | a made-up turning point |
-| 🎤 **Interviewer** | fills in your facts | making things up |
-| 🏮 **Warden** | security and fact gate, never votes | an untraceable claim |
-| 🔄 **Updater** | carries your news to every site | leaving one site behind |
+You need [Claude Code](https://claude.com/claude-code) with access to Sonnet and Opus, Node.js and Python 3.
 
-## ✨ What makes it different
-
-**⚔️ Rivals, not variations.** Each designer has a character, a craft and a blind spot. They test and security-check a neighbour's site, then take sides. Nobody may vote for their own.
-
-**🔍 A gate that asks "where is that shown?"** The Warden is instructed to trace every factual sentence on a site to your facts or your code, to hunt for leaked data and unsafe scripts, and to answer SHIP or NO-SHIP.
-
-**🗣️ News in one sentence.** Say what changed. The updater is set up to record it once, apply it to each site and ask the Warden again. "Roll back the last update" undoes it.
-
-**🔒 Your material stays out of git.** Facts, sites, screenshots and cloned repos are ignored by default, so a normal push does not publish them.
-
-## 🚀 Quick start
-
-You need Claude Code, Node.js 18 or newer, Python 3 and git. It was built on macOS; Linux is untested.
+**1. Clone and install**
 
 ```bash
 git clone https://github.com/Snikitha-V/Main-Character-Studio.git
 cd Main-Character-Studio
-(cd tools && npm ci && npx playwright install chromium)
-claude --agent interviewer      # step 1: say hello
+(cd tools && npm install && npx playwright install chromium)
 ```
 
-Then:
+**2. Clear the first run's work.** Skip this on a fresh clone: the first run's sites are kept apart in `examples/`. Run it only to start over for a different person; it deletes your sites and logs.
 
-| Step | Do this |
+```bash
+rm -rf entries .history arena/{board,checks,events,forum,shots,union,repos,content.md,linkedin.md,update.json}
+mkdir -p entries arena/{board,checks,events,forum,shots,union,repos}
+```
+
+**3. Tell it about yourself.** Run `claude` in the folder and type `/intake`. It writes `arena/facts.md` with you.
+
+<details>
+<summary>Or write the file by hand</summary>
+
+```markdown
+**Name:** Your Name
+**Contact:** you@example.com, your LinkedIn URL, your GitHub URL
+
+## Education
+## Experience
+## Project catalogue
+- project-name: one line on what it does (public repo URL)
+
+## Never claim
+- Anything the agents must not say.
+```
+
+Optional: put your LinkedIn profile text in `arena/linkedin.md`.
+
+</details>
+
+**4. Start the town**, then open http://127.0.0.1:8787/town/ and use Claude Code in another terminal.
+
+```bash
+python3 town/server.py
+```
+
+## Build your site
+
+### All five designers
+
+Paste this into Claude Code:
+
+```text
+Read prompts/run-town.md and follow it.
+```
+
+This is a big run: the prompt allows about 65 agent turns, so expect real token usage.
+
+### Just one designer
+
+Paste this, changing `play` to `loud`, `motion`, `quiet` or `story`:
+
+```text
+If arena/content.md is missing, write it from
+arena/facts.md: the exact copy and page order the site shows.
+
+Use the rival-play agent to build my portfolio from
+arena/BRIEF.md, arena/HOWTO.md, arena/facts.md and
+arena/content.md. Build only entries/play/.
+Skip the Well, the Bench, voting and unions.
+
+Then run the warden agent on play, and send its findings
+back to rival-play until it says PRODUCTION READY: YES.
+```
+
+Your site is a static folder, `entries/<name>/`. Host it anywhere that serves static files.
+
+## Give the designers your own taste
+
+Open `.claude/agents/rival-<name>.md` and change the character or the craft, or add a line such as `- Direction for play: a noir detective agency` under `## Settings` in `arena/facts.md`. Want a noir detective agency, a space station or a recipe book? Write it there.
+
+Keep the five file names (`loud`, `motion`, `play`, `quiet`, `story`): the town and the tools expect them. Site-wide rules live in [`arena/BRIEF.md`](arena/BRIEF.md).
+
+## Update by saying what changed
+
+Tell Claude Code:
+
+```text
+Use the updater agent: I won second place at a hackathon yesterday.
+```
+
+It edits your facts once, applies the change to every site, checks them in a browser and asks the Warden again. An edit made after a check has to be checked again. It saves a private snapshot in `.history/` first, so say "roll back the last update" to undo it.
+
+## What's inside
+
+| Path | What it is |
 |---|---|
-| **1. Interview** | Answer, skip, or point it at a résumé (put it in `private/`) and repos. Confirm the summary, then exit. |
-| **2. Build** | Start `claude`, paste [`prompts/run-town.md`](prompts/run-town.md), set your turn cap. Watch at <http://127.0.0.1:8787/town/>. |
-| **3. Tweak** | Talk to one designer with [`prompts/tweak-site.md`](prompts/tweak-site.md). |
-| **4. Audit** | Paste [`prompts/release-audit.md`](prompts/release-audit.md) before publishing. |
-| **5. Update** | [`prompts/update.md`](prompts/update.md): `Update my portfolio: …` or `Roll back the last update`. |
+| `.claude/agents/` | Five designers, the interviewer, the Warden and the updater |
+| `.claude/skills/` | The `/intake` command, plus design, security and readiness skills |
+| `arena/` | Your facts, the rules, and the agents' logs |
+| `entries/` | Your finished websites |
+| `examples/` | The five sites from the first run |
+| `town/` | The live view of the agents at work |
+| `tools/update.js` | Update checks, release gate and rollback |
 
-Prefer typing? Copy each `arena/*.example.md` without the `.example` and fill it in. Your public repos go in `arena/repos/` as shallow clones (`git clone --depth 1`).
+## Where it stands
 
-Each finished site is a static folder in `entries/<name>/`. Host it where you like. Nothing is deployed for you.
+It has been run once, on one person. It has not yet been tried with a second person's facts, and `/intake`, the updater and the one-designer prompt have not been run on a real change or a new person. The harness was cleaned up for sharing after that run, and this version has not had a full run yet.
 
-## 💸 Cost
+## Licence
 
-Five agents design, build, screenshot, review and revise. **This uses a lot of tokens.** You need a paid Claude plan or API credit, a full run can hit your plan's usage limit, and an API bill can be large. Set the turn cap in the run prompt. Each agent file names its model (Sonnet for the designers, interviewer and updater; Opus for the Warden), so change them if you like.
-
-## 🔒 Good to know
-
-- Claude Code will ask you to approve commands and the browser tool in `.mcp.json`, which downloads `@playwright/mcp` with `npx`.
-- The town server listens on your machine only. Set `TOWN_PORT` for another port.
-- **Git does not back up your work.** Updates keep their own local history in `.history/`, which is never pushed. Copy `arena/*.md` and `entries/` somewhere safe. `git clean -x` would delete them; `git add -f` would publish them.
-- Sites differ on every run. The checks do not cover real phones, Safari, Firefox or screen readers, so look for yourself.
-
-## 🧪 Where this stands
-
-This template was extracted from the setup that built the example sites. The packaged version is new.
-
-| Tried on the packaged template | Not yet tried |
-|---|---|
-| Town loads from a fresh clone, no sites | A full five-designer run |
-| Update checks, gate and rollback, with stub sites | A real Warden audit |
-| Interviewer, with made-up answers and a made-up résumé | A real updater-agent run, Linux |
-
-Found something broken? Open an issue.
-
-## 📦 What is inside
-
-| Path | What |
-|---|---|
-| `examples/` | the five example sites |
-| `.claude/agents/` | interviewer, five rivals, Warden, updater |
-| `.claude/skills/` | seven third-party design and review skills |
-| `arena/` | the town's rules, blank forms and screenshot script |
-| `town/` | the animated town viewer |
-| `tools/update.js` | snapshot, check, gate and rollback for updates |
-| `prompts/` | what to paste, in order |
-
-## 📜 Licence
-
-[MIT](LICENSE) for the template. **The sites in `examples/` are their owner's personal portfolio: their text, art and design are not covered by it.** Their fonts keep the OFL licences stored beside them. The bundled skills are other people's work under MIT or Apache 2.0, with thanks: see [THIRD_PARTY.md](THIRD_PARTY.md).
+[MIT](LICENSE) for the harness. The sites in `examples/` and their pictures are their owner's portfolio and are not covered by it. Bundled third-party skills keep their own licences: see [THIRD_PARTY.md](THIRD_PARTY.md).
