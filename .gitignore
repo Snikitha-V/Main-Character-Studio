@@ -1,0 +1,10 @@
+arena/repos/
+tools/node_modules/
+arena/ref/
+.playwright-mcp/
+__pycache__/
+# screenshots and reports are bulky and rebuildable; keep only the check scripts
+arena/shots/**
+!arena/shots/**/
+!arena/shots/**/*.js
+!arena/shots/**/*.py

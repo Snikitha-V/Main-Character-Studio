@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snikitha Vippagunta, Portfolio</title>
+<meta name="description" content="Experience, projects, research and awards of Snikitha Vippagunta, shown as a night convoy of hand-painted trucks.">
+<meta name="theme-color" content="#2A0B3A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snikitha Vippagunta, Portfolio">
+<meta property="og:description" content="Experience, projects, research and awards, shown as a night convoy of hand-painted trucks.">
+<meta property="og:image" content="shot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="at-cover">
+<!-- Fonts: Shrikhand and Anek Latin, both SIL Open Font License, licences in fonts/. Artwork, music and code made for this site. -->
+<noscript>
+ <style>body{position:static;height:auto;overflow:auto}main,header.top{display:none}.plain li{margin:8px 0}.plain h2{margin-top:28px}</style>
+ <div class="plain"><h1>Snikitha Vippagunta</h1>
+ <p>Final-year Computer Science student at Manipal (GPA 9.51), specialising in AI, and Software Engineering Intern at Leap Finance. I build agent pipelines, retrieval systems and the backends that carry them.</p>
+ <p><a href="mailto:snikitha.vippagunta2@gmail.com">snikitha.vippagunta2@gmail.com</a><br><a href="https://www.linkedin.com/in/snikitha-vippagunta/">LinkedIn</a><br><a href="https://github.com/Snikitha-V">GitHub</a></p>
+ <h2>Experience</h2>
+ <ul>
+  <li><strong>Leap Finance</strong> Software Engineering Intern, July 2026 to present. Leap Finance is a study-abroad startup. The company reports 2M+ students served.
+   <ul><li>Migrated a course platform covering 250K+ courses and 4,000+ universities across 59 countries (1,800+ partners) to a denormalised PostgreSQL schema, spanning Kotlin/Spring Boot, React and a Python-to-Elasticsearch sync of ~200K course documents.</li><li>Cut university data refresh time from 2–3 weeks to 3–5 days with an agent-driven pipeline that scrapes, cleans and normalises data from ~200 university websites, with weekly rolling refreshes.</li><li>Built a structured course curriculum editor, country-specific eligibility rules (China, Japan) and a course export API end to end, from API and UI to search sync.</li><li>Improved CSV bulk upload for university and course data, and made data-completeness scans faster and more reliable.</li><li>Reduced recurring production error noise in the Kotlin/Spring Boot app backend by fixing root causes and reclassifying expected failures: 140+ fixes across 10+ releases in about five weeks.</li><li>Improved the RAG assistant that answers students’ study-abroad questions by keeping internal counsellor-intake questions out of student-facing answers.</li></ul></li>
+ </ul>
+ <h2>Projects</h2>
+ <ul>
+  <li><strong><a href="https://github.com/Snikitha-V/Java-Based-Hybrid-RAG-Architecture">Java-Based Hybrid RAG Architecture</a></strong> <em>Built under the mentorship of ZenOptics’ VP of Software Engineering, December 2025 to January 2026.</em> Ask anything, and it works out the best way to find the answer.
+   <ul><li>Some questions need exact facts, some need meaning, some need both. It reads the intent of each question and routes it to the database, to search, or both; searches by keyword and by meaning together; ranks the best evidence twice over; and answers with its sources.</li><li>The architecture:<ol><li><strong>Intent router.</strong> Reads the question and sends it down a factual, semantic or mixed route.</li><li><strong>Semantic retrieval.</strong> The question becomes a 768-dimension mpnet embedding (ONNX), and Qdrant returns the 100 nearest passages.</li><li><strong>Lexical retrieval.</strong> A Lucene BM25 index adds 50 keyword matches, merged and de-duplicated with the semantic set.</li><li><strong>MMR re-ranking.</strong> Maximal Marginal Relevance balances relevance against repetition and keeps 20.</li><li><strong>Cross-encoder re-ranking.</strong> MiniLM reads the question and each passage together and rescores them.</li><li><strong>Grounded answer.</strong> The strongest evidence goes to Mistral 7B, which answers with its sources. The LLM is swappable by configuration.</li></ol></li><li>On factual questions, the SQL result is ranked by the same cross-encoder as the retrieved passages: the best evidence wins, wherever it came from.</li><li>150 candidates per question at most, by meaning and keywords. 2× re-ranked: MMR, then a cross-encoder. 3 routes: factual, semantic or mixed.</li><li>A distributed system of Docker microservices, with cached embeddings and results, and a gateway that keeps session memory for follow-up questions.</li><li>Stack: Java 17, Spring Boot, PostgreSQL, Qdrant, Lucene BM25, ONNX (all-mpnet-base-v2, ms-marco MiniLM), Mistral 7B, Redis, Docker</li></ul></li>
+  <li><strong><a href="https://github.com/Snikitha-V/AgenticAI_PenTesting">AgenticAI PenTesting</a></strong> A team of AI agents that hunts vulnerabilities, checks they are real and shows how to fix them.
+   <ul><li>Security scanners bury teams in noisy, disconnected findings. Here agents take over the whole journey: they gather what many scanners report into one picture, judge how serious each finding is, test whether it is real, set false alarms aside, write the fix, answer follow-up questions and hand over a report.</li><li>The architecture:<ol><li><strong>Analysis agent.</strong> Adapters turn Semgrep, Bandit, Trivy and Grype output into one shared vulnerability schema.</li><li><strong>Classification agent.</strong> Looks up the CVE in NVD and lets its CVSS score set severity. An LLM enriches the rest.</li><li><strong>Validation agent.</strong> Checks the evidence, down to the source lines pulled from the repository, and separates real findings from false positives.</li><li><strong>Correlation agent.</strong> Adds context about the finding’s vulnerability class for whoever fixes it.</li><li><strong>Remediation agent.</strong> Writes a focused patch or fix instructions from the vulnerable code.</li><li><strong>Reporting agent.</strong> Files the result to the platform: dashboard, audit log, JSON and PDF reports.</li></ol></li><li>A LangGraph state graph, not a fixed script: a false positive skips correlation and remediation and goes straight to the report. Celery and Redis run scans in the background.</li><li>2,190 documented findings processed. 6 stages in the agent pipeline. 2 test targets: DVWA and Juice Shop.</li><li>Nokia industry-guided, July 2026. A full product with dashboard, roles, audit log and PDF reports.</li><li>Stack: LangGraph, FastAPI, React, PostgreSQL, Redis, Celery, Docker; Semgrep, Trivy, Grype, Bandit, OWASP ZAP, NVD, CVSS</li></ul></li>
+  <li><strong><a href="https://github.com/Snikitha-V/security-analytics-on-adhaar-enrollment-data">Security Analytics on Aadhaar Enrolment Data</a></strong> Finding the suspicious needle in millions of identity records.
+   <ul><li>Turn raw national enrolment data into a risk picture: score every area, flag the unusual patterns and show decision makers where to look first.</li><li>5M+ Aadhaar records. Top 15 teams nationally.</li><li>UIDAI National Data Hackathon, presented to the national jury in April 2026.</li><li>Stack: Python, pandas, NumPy, SciPy, scikit-learn, Plotly, Streamlit</li></ul></li>
+  <li><strong><a href="https://github.com/Snikitha-V/CardiacSegmenation">Cardiac Segmentation</a></strong> <em>Research project with my own attention mechanism, CSFGA.</em> Teaching AI to read a beating heart.
+   <ul><li>Automatically outline the right ventricle, the heart muscle and the left ventricle in cardiac MRI. The hard parts are the thin, low-contrast structures, so I designed my own attention mechanism for them: CSFGA, Cross-Structure Frequency-Guided Attention. It sharpens faint edges using frequency information and lets each structure’s prediction inform its neighbours.</li><li>A full research programme, not one model. 14 architectures went head to head, with the leaders validated by 5-fold cross-validation.</li><li>Attention U-Net, nnU-Net, 3D ResUNet, EfficientNet encoders, CSFGA: frequency edge enhancement, CSFGA: cross-structure gates, CSFGA: residual versions, CSFGA: wavelet versions, Frozen pretrained encoders, trainable CSFGA decoders, Ensembles.</li><li>0.912 best mean Dice, on 50 unseen test patients. 14 architectures, head to head. 0.910 ± 0.006 Attention U-Net across 5 folds. ~¼ of 68.9M parameters trained by a frozen-encoder CSFGA model.</li><li>ACDC, 150 patients. Top models meet the target accuracy for every structure, and a frozen-encoder CSFGA model does it while training only about a quarter of its 68.9M parameters.</li><li>Stack: PyTorch, EfficientNet, OpenCV, nibabel, albumentations</li></ul></li>
+  <li><strong><a href="https://github.com/Snikitha-V/ple-esp32-28.9M">ple-esp32-28.9M</a></strong> <em>A 28.9M-parameter model for an ESP32-S3 with 512KB of fast memory.</em> A 28.9-million-parameter language model, built to fit a chip the size of a thumbnail.
+   <ul><li>Language models are supposed to need GPUs and gigabytes. This one targets an ESP32-S3 microcontroller: 512KB of fast memory. It fits because most of the model lives in a flash lookup table, fetched only a few rows at a time (Per-Layer Embeddings), and the whole model compresses to 14.9MB at 4-bit.</li><li>My part: I trained the model myself on TinyStories on an M1 Pro, added GPTQ 4-bit quantisation, verified that the C inference runtime matches PyTorch, and packaged it in Docker running the same inference code as the board.</li><li>28.9M parameters. 14.9MB the whole model at 4-bit. 512KB of fast memory on the target chip. 8.91 validation perplexity. 12.38 perplexity after 4-bit GPTQ.</li><li>Stack: PyTorch, C, GPTQ, Docker</li><li><a href="https://github.com/slvDev/esp32-ai">Forked from slvDev/esp32-ai</a></li></ul></li>
+ </ul>
+ <h2>Research</h2>
+ <ul>
+  <li><strong><a href="https://github.com/Snikitha-V/Data-Drift-Attribution-MLOps">Data Drift Attribution MLOps</a></strong> Know why a model is going stale, and retrain only when it matters.
+   <ul><li>Fraud patterns shift over time. This system spots the shift, explains which signals caused it and decides whether retraining is worth it.</li><li>Drift impact = PSI × |SHAP|. How the system scores drift: how far a feature moved, times how much the model relies on it.</li><li>The architecture:<ol><li><strong>Detect.</strong> PSI, plus a KS test on numeric features, compares each time window with a fixed baseline.</li><li><strong>Attribute.</strong> Drift impact is summed into monetary, temporal, identity, behavioural and device groups.</li><li><strong>Decide.</strong> Retrain only if PSI is above 0.25, at least 5 features shifted severely and AUC fell by 0.01 or more, for 2 windows in a row.</li><li><strong>Generalise.</strong> The same policy, unchanged, runs on IEEE-CIS, PaySim and European credit card fraud.</li></ol></li><li>4 conditions must hold before a retrain. 5 feature groups to name the root cause. 3 fraud datasets, one unchanged policy.</li><li>Presented as a research poster.</li><li>Stack: LightGBM, SHAP, SciPy, pandas, NumPy, scikit-learn, MLflow</li></ul></li>
+ </ul>
+ <h2>Awards and hackathons</h2>
+ <ul>
+  <li><strong>IBM x AWS hackathon</strong> 1st runner-up, August 2025.</li>
+  <li><strong>Honeywell hackathon</strong> 2nd runner-up, with SimPEAly, an OPC UA simulator, September 2025.</li>
+  <li><strong>UIDAI National Data Hackathon</strong> Top 15 teams nationally, April 2026.</li>
+  <li><strong>webcmd hackathon</strong> Plutus, a bill-paying agent that knows when not to pay.</li>
+  <li><strong>PayPal hackathon</strong> Sandbox checkout demo.</li>
+ </ul>
+ <h2>Other projects</h2>
+ <ul>
+  <li><strong><a href="https://github.com/Snikitha-V/Agent-Action-Firewall">Agent Action Firewall</a></strong> Policy gateway and investigation console for AI coding agents.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/self-healing-RAG-for-AI-ML-research">Self-Healing RAG</a></strong> Answers from 1,000+ arXiv papers, checked for fake citations.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/PQC">QuantumShift</a></strong> Research prototype for post-quantum migration.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/chrome-tab-reaper">Do or Dies</a></strong> Chrome extension that turns neglected tabs into ghosts.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/SimPEAly">SimPEAly</a></strong> OPC UA simulator for the Honeywell hackathon.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/PayPal-Hackathon">PayPal Hackathon</a></strong> Sandbox checkout demo. The repository is a fork.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/Solar-Powered-Homes">Solar-Powered Homes</a></strong> Team project that detects rooftop solar panels in satellite images.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/lexRAG-India">lexRAG-India</a></strong> Finds and explains risky clauses in Indian contracts.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/Geriatric_sepsis">Geriatric Sepsis</a></strong> Early sepsis prediction for older ICU patients.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/non-malignant-pulmonary-clustering">Pulmonary Clustering</a></strong> Groups non-malignant chest X-rays by similarity.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/Ticketing_System">Ticketing System</a></strong> Support tickets with roles, attachments and ratings.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/Insider-Threat-Anomaly-detection">Insider Threat Anomaly Detection</a></strong> Detects unusual user activity that may be an insider threat.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/artifact_robust_unet">Artifact-Robust U-Net</a></strong> Heart segmentation trained on MRI scans with artifacts.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/artifact_robust_unet2">Artifact-Robust U-Net 2</a></strong> Compares U-Net and Attention U-Net on cardiac MRI.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/Authentica">Authentica</a></strong> Compares two signatures to detect a forgery.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/Riyal-or-Fakeh">Riyal or Fakeh</a></strong> Classifies images as real or AI-generated.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/Diabetic-Retinotherapy">Diabetic Retinopathy</a></strong> Grades diabetic retinopathy from retinal photographs.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/HARRY-POTTER">Harry Potter Invisibility Cloak</a></strong> Webcam effect that makes black cloth look invisible.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/IntelliFind">IntelliFind</a></strong> Lost-and-found app with photo posts and search.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/class-analytics">Class Analytics</a></strong> Dashboard for class scores with charts, filters and SQL.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/QuizApp">QuizApp</a></strong> Generates quiz questions from a paragraph of text.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/Sudofy">Sudofy</a></strong> Sudoku solver, live at sudofy.vercel.app.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/CineFetch">CineFetch</a></strong> Command-line tool that lists films from TMDB.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/WebScrapingAmazon.com">WebScrapingAmazon.com</a></strong> Gets the title and price of an Amazon product.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/Vaastu">Vaastu</a></strong> Scores how well a room direction matches its ideal.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/GhostSnatch">GhostSnatch</a></strong> Turns GST invoices into sales leads and draft emails.</li>
+  <li><strong><a href="https://github.com/Snikitha-V/doodleIRL">doodleIRL</a></strong></li>
+ </ul>
+ <h2>Education</h2>
+ <p>B.Tech CSE (Hons), Manipal Institute of Technology. 2023 to 2027, GPA 9.51. Executive Member, MITB ACM Student Chapter.</p>
+ <h2>Skills</h2>
+ <p>Python, Java, SQL, Go, C++, JavaScript, Kotlin. Statistics, feature engineering, evaluation, vision, NLP, SHAP, prompt and harness engineering, multi-agent orchestration. Docker, Git, CI/CD, Jenkins, Linux, REST, AWS, PostgreSQL, Qdrant, Chroma, data pipelines, distributed systems.</p></div>
+</noscript>
+
+<header class="top" hidden>
+ <a class="me" href="#convoy">Snikitha Vippagunta</a>
+ <nav aria-label="Main">
+  <button id="band" class="chip" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v5h4l8 5V5l-8 5Z"/><path class="on" d="M18 9q3 3.5 0 7M20.5 6q6 6.5 0 13"/><path class="off" d="M18 10l5 5M23 10l-5 5"/></svg><span>Music</span></button>
+  <button id="lineup" class="chip hot">Line-up and contact</button>
+ </nav>
+</header>
+
+<main>
+ <section id="field" aria-label="The convoy" inert>
+  <div class="sky" aria-hidden="true"><canvas id="stars"></canvas><div id="moon"></div><div id="hills"></div><div id="wire"></div></div>
+  <div class="pitch" aria-live="polite">
+   <p id="lead" class="lead" hidden></p>
+   <h2 id="pitch"></h2>
+   <p id="pitch2"></p>
+   <button id="open" class="b big">Open this truck</button>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+  <div id="track"></div>
+  <div class="crowd" aria-hidden="true"></div>
+  <div class="drive">
+   <button id="back1" class="b round" aria-label="Previous truck"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button>
+   <label><span id="count"></span><input id="wheel" type="range" min="0" step="1" aria-label="Drive along the convoy"></label>
+   <button id="next1" class="b round" aria-label="Next truck"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button>
+  </div>
+ </section>
+ <section id="stage" aria-live="off" hidden></section>
+ <section id="cover" aria-label="Portfolio"></section>
+</main>
+<div id="fx" aria-hidden="true"></div>
+<dialog id="poster" aria-label="Line-up and contact"></dialog>
+<script src="art.js"></script><script src="data.js"></script><script src="band.js"></script><script src="acts.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snikitha Vippagunta. Hunch &amp; Proof, a portfolio you play</title>
+<meta name="description" content="Final-year Computer Science student at Manipal (GPA 9.51), specialising in AI, and Software Engineering Intern at Leap Finance. I build agent pipelines, retrieval systems and the backends that carry them.">
+<meta name="theme-color" content="#1b8a84">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- Type: Londrina Solid and Londrina Outline (Marcelo Magalhaes), Alegreya Sans (Juan Pablo del Peral). SIL Open Font Licence, copies in fonts/. Everything else, including art and sound, is drawn in code for this site. -->
+</head>
+<body>
+<canvas id="stage" tabindex="-1" role="img" aria-label="A paper-cut platform game with two heroes. Hunch jumps far. Proof carries a lamp that shows what is real. Everything in the game is also written out under Just the facts."></canvas>
+
+<div id="hud">
+  <header>
+    <div class="who"><h1>Snikitha Vippagunta</h1><p id="place">Final-year Computer Science student at Manipal (GPA 9.51), specialising in AI, and Software Engineering Intern at Leap Finance. I build agent pipelines, retrieval systems and the backends that carry them.</p></div>
+    <nav aria-label="Main">
+      <a id="btn-facts" class="chip strong" href="#facts">Just the facts</a>
+      <a id="btn-map" class="chip" href="#map">Map</a>
+      <button id="btn-how" class="chip" aria-label="How to play" aria-controls="howto" aria-expanded="false">How to play</button>
+      <button id="btn-sound" class="chip">Sound on</button>
+    </nav>
+  </header>
+  <aside id="howto" aria-label="How to play" inert>
+    <div class="note"><h2>How to play</h2><button id="howto-x" aria-label="Close how to play">×</button><p>Get <b>both</b> heroes to the door.<span id="howto-name"> Try jumping on my name.</span></p></div>
+    <div class="note keys-only"><p><kbd>←</kbd> <kbd>→</kbd> run</p><p><kbd>Space</kbd> jump</p></div>
+    <div class="note keys-only"><p><kbd>E</kbd> swap hero</p><p><kbd>Q</kbd> call the other one</p></div>
+    <div class="note touch-only"><p><b>◀ ▶</b> run · <b>Jump</b> to jump</p><p><b>Swap</b> changes hero</p><p><b>Call</b> brings the other one</p></div>
+  </aside>
+  <p id="say" role="status" aria-live="polite"></p>
+  <button id="scrap" hidden></button>
+  <div id="rule"><span id="rule-text"></span><strong id="rule-verdict"></strong><button id="btn-rule">See the rule</button></div>
+  <div id="pad" aria-label="Touch controls">
+    <div><button data-k="l" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 7 12l9 8z"/></svg></button><button data-k="r" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 9 8-9 8z"/></svg></button></div>
+    <div><button data-k="call">Call</button><button data-k="swap">Swap</button><button data-k="j" class="big">Jump</button></div>
+  </div>
+</div>
+
+<section id="sheet" class="over" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></section>
+<section id="map" class="over" role="dialog" aria-modal="true" aria-labelledby="map-title" hidden></section>
+<section id="facts" class="over" role="dialog" aria-modal="true" aria-labelledby="facts-title" hidden></section>
+
+<noscript>
+  <div class="noscript">
+    <h2>Snikitha Vippagunta</h2>
+    <p>Final-year Computer Science student at Manipal (GPA 9.51), specialising in AI, and Software Engineering Intern at Leap Finance. I build agent pipelines, retrieval systems and the backends that carry them.</p>
+    <p>Experience: Software Engineering Intern at Leap Finance, Jul 2026 – present.</p>
+    <p>Projects: <a href="https://github.com/Snikitha-V/Java-Based-Hybrid-RAG-Architecture">Java-Based Hybrid RAG</a>, <a href="https://github.com/Snikitha-V/AgenticAI_PenTesting">AgenticAI PenTesting</a>, <a href="https://github.com/Snikitha-V/security-analytics-on-adhaar-enrollment-data">UIDAI Security Analytics</a>, <a href="https://github.com/Snikitha-V/CardiacSegmenation">Cardiac MRI Segmentation</a>, <a href="https://github.com/Snikitha-V/ple-esp32-28.9M">ESP32 Tiny Language Model</a></p>
+    <p>Research: <a href="https://github.com/Snikitha-V/Data-Drift-Attribution-MLOps">Data Drift Attribution</a>, presented as a research poster.</p>
+    <p>Hackathons: IBM x AWS 1st runner-up, Honeywell 2nd runner-up, UIDAI top 15 nationally, webcmd, PayPal.</p>
+    <p>B.Tech CSE (Hons), Manipal Institute of Technology, 2023 – 2027. Executive Member, MITB ACM Student Chapter.</p>
+    <p><a href="mailto:snikitha.vippagunta2@gmail.com">snikitha.vippagunta2@gmail.com</a>, <a href="https://www.linkedin.com/in/snikitha-vippagunta/">LinkedIn</a>, <a href="https://github.com/Snikitha-V">GitHub</a></p>
+  </div>
+</noscript>
+<script type="module" src="ui.js"></script>
+</body>
+</html>

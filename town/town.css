@@ -1,0 +1,77 @@
+:root {
+  --night: #171a45; --plum: #5a3b73; --lamp: #ffc857; --paper: #f4e4c1; --ink: #2a1c2e; --timber: #6b3f33;
+  --sign: "Cochin", "Baskerville", "Iowan Old Style", Georgia, serif;
+  --hand: "Noteworthy", "Chalkboard SE", "Comic Sans MS", cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: linear-gradient(#0f1236 0%, #2b2560 30%, #b3668a 42%, #cfd6f4 43.5%, #9aa5d6 100%); color: var(--ink); font-family: "Avenir Next", system-ui, sans-serif; overflow: hidden; }
+main { width: 100%; height: 100dvh; overflow: auto hidden; }
+#town { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (max-aspect-ratio: 13/10) { #town { width: 160dvh; } }
+
+text { font-family: var(--sign); }
+.place { cursor: pointer; outline: none; }
+.place .sign rect { transition: fill .2s; }
+.place:hover .art, .place:focus-visible .art { filter: brightness(1.12) drop-shadow(0 0 10px #ffd98a); }
+.place:hover .sign rect, .place:focus-visible .sign rect { fill: #ffe9a8; }
+.place:focus-visible .sign rect { stroke: #fff; stroke-width: 4; }
+.walker { cursor: pointer; outline: none; }
+.walker:focus-visible .name rect { stroke: #fff; stroke-width: 3; }
+
+.bubble { font: 600 15px/1.3 var(--hand); color: var(--ink); background: #fffaf0; border: 2.5px solid var(--who); border-radius: 16px; padding: 7px 11px; width: max-content; max-width: 230px; margin: 0 auto; box-shadow: 0 6px 14px #0006; overflow-wrap: anywhere; }
+.bubblebox { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.bubblebox::after { content: ""; align-self: center; border: 7px solid transparent; border-top-color: var(--who); border-bottom: 0; }
+.say { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); transform-origin: bottom center; transform-box: fill-box; pointer-events: none; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+
+.twinkle { animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .15; } }
+.flake { animation: fall linear infinite; }
+@keyframes fall { from { transform: translate(0, -40px); } to { transform: translate(34px, 1040px); } }
+.smoke { animation: smoke 5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes smoke { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 25% { opacity: .75; } 100% { transform: translate(28px, -70px) scale(2.1); opacity: 0; } }
+.rain { animation: rain .7s linear infinite; }
+@keyframes rain { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(-6px, 34px); opacity: .1; } }
+.sway { animation: sway 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+@keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.glow { animation: glow 4s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: .65; } }
+.flame { animation: flame .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom center; }
+@keyframes flame { to { transform: scale(.86, 1.18) skewX(6deg); } }
+.beam { animation: beam 9s ease-in-out infinite; transform-origin: 1542px 232px; }
+@keyframes beam { 0%, 100% { transform: rotate(-18deg); opacity: .5; } 50% { transform: rotate(16deg); opacity: .9; } }
+.ripple { animation: ripple 5s linear infinite; }
+@keyframes ripple { to { stroke-dashoffset: -120; } }
+.breathe { animation: breathe 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+@keyframes breathe { 50% { transform: scale(1.02, .97); } }
+.walking .breathe { animation: hop .34s ease-in-out infinite alternate; }
+@keyframes hop { from { transform: rotate(-4deg); } to { transform: translateY(-6px) rotate(4deg); } }
+.blink { animation: blink 4.2s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.echo { animation: echo 3s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes echo { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+
+dialog { width: min(720px, 94vw); max-height: 86dvh; border: 10px solid var(--timber); border-radius: 6px 22px 8px 18px; background: var(--paper); color: var(--ink); padding: 22px clamp(16px, 4vw, 34px) 30px; box-shadow: 0 30px 80px #000a; }
+dialog::backdrop { background: #0d0f2ecc; }
+dialog h2 { font: 700 34px/1.1 var(--sign); margin: 0 80px 4px 0; }
+#drawer-mood { font: italic 17px/1.4 var(--sign); margin: 0 0 18px; color: #6d4a55; }
+.close { float: right; font: 600 15px var(--sign); background: var(--timber); color: var(--paper); border: 0; border-radius: 20px; padding: 8px 16px; cursor: pointer; }
+:is(button, a, summary):focus-visible { outline: 3px solid #b0306a; outline-offset: 2px; }
+details { border-bottom: 2px dashed #b9955f; padding: 9px 0; }
+summary { cursor: pointer; font: 700 18px var(--sign); }
+details a, dialog a { color: #7a1f5c; }
+.doc { font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.doc h3 { font: 700 19px var(--sign); margin: 14px 0 4px; }
+.doc p { margin: 6px 0; }
+.doc ul { padding-left: 20px; margin: 6px 0; }
+.doc img { display: block; max-width: 100%; border: 6px solid #fff; box-shadow: 0 4px 12px #0004; margin: 8px 0; }
+.steps { list-style: none; padding: 0; margin: 6px 0 0; }
+.steps li { margin: 7px 0; padding-left: 14px; border-left: 5px solid var(--who); line-height: 1.4; }
+.steps b { font-family: var(--sign); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .smoke, .rain, .echo { opacity: .4; }
+}
