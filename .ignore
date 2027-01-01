@@ -1,0 +1,6 @@
+# Claude Code's search skips what .gitignore lists. These lines let the agents search your own files.
+!entries/*
+!arena/*
+!arena/*/*
+# Another person's sites: keep the agents' search out of them
+examples/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Countdown Town server. Localhost only; serves town/, arena/ (not repos) and entries/."""
+"""Main Character Studio town server. Localhost only; serves town/, arena/ (not repos) and entries/."""
 import json, os, re, sys, time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit

@@ -341,5 +341,5 @@ function scene() {
        <g transform="rotate(-2 1170 80)" pointer-events="none"><path d="M1060 0v48M1280 0v48" stroke="#8a6a55" stroke-width="3"/>
          <rect x="1020" y="44" width="300" height="70" rx="10" fill="#6b3f33" stroke="#3b2233" stroke-width="4"/>
          ${snowRoof("M1016 50Q1020 36 1050 40H1296Q1322 38 1324 52Q1270 44 1230 52Q1170 40 1110 52Q1060 44 1016 50Z")}
-         <text x="1170" y="92" text-anchor="middle" font-size="33" font-weight="700" fill="#f4e4c1">Countdown Town</text></g>`;
+         <text x="1170" y="92" text-anchor="middle" font-size="25" font-weight="700" fill="#f4e4c1">Main Character Studio</text></g>`;
 }

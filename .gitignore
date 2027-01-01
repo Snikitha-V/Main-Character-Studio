@@ -1,12 +1,33 @@
-arena/repos/
+# Yours. Nothing here belongs in a public repo. Updates keep their own private history in .history/.
+entries/*
+!entries/.gitkeep
+arena/*
+!arena/*/
+arena/*/*
+!arena/*/.gitkeep
+!arena/BRIEF.md
+!arena/HOWTO.md
+!arena/TOWN.md
+!arena/UPDATE.md
+!arena/walk.js
+!arena/*.example.md
+.history/
+.context/
+# résumé and anything else private goes here
+private/
+*.pdf
+*.doc
+*.docx
+/*.png
+/*.jpg
+/*.jpeg
+.env
+.env.*
+*.log
+nohup.out
+# local and built
 tools/node_modules/
-arena/ref/
+.claude/settings.local.json
 .playwright-mcp/
 __pycache__/
-# screenshots and reports are bulky and rebuildable; keep only the check scripts
-arena/shots/**
-!arena/shots/**/
-!arena/shots/**/*.js
-!arena/shots/**/*.py
-# progress of the latest update, read by the town
-arena/update.json
+.DS_Store

@@ -14,7 +14,7 @@ const out = process.env.OUT || `arena/shots/${who}`; // OUT= when walking someon
     const page = await browser.newPage(opts);
     page.on('pageerror', e => console.log(name, 'ERROR', e.message));
     page.on('console', m => m.type() === 'error' && console.log(name, 'CONSOLE', m.text()));
-    await page.goto(`http://127.0.0.1:8787/entries/${who}/`);
+    await page.goto(`http://127.0.0.1:${process.env.TOWN_PORT || 8787}/entries/${who}/`);
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `${out}/${name}-00.png` });
     for (const [i, step] of steps.entries()) {

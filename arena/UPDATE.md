@@ -12,7 +12,7 @@ How any site in `entries/<who>/` is brought in line with new content. The `updat
 > - **The owner comes first.** The intro saying who they are is on the first screen, before any project. Never lead with project 1.
 > - Order everywhere (scenes, plain view, nav, numbering, keyboard, phone, reduced motion): the "Page order" in `content.md`.
 > - Explanation first: what a thing is comes before its demo or picture.
-> - Write outcomes, names and numbers plainly. No wordplay in place of facts. No job-seeking wording, no weaknesses or caveats.
+> - Write outcomes, names and numbers plainly. No wordplay in place of facts. No job-seeking wording, no weaknesses or caveats (unless Settings in `facts.md` say otherwise).
 > - A fact usually lives in several places: the scene, the plain or all-facts view, `<noscript>`, meta description, `data-*` attributes, and counted phrases ("N projects", "N more"). Search for all of them.
 > - A hand-built set inside a scene (levels, cards, stops, lamps, medals) is a copy of the fact too. Add the item if the set takes it without new art; otherwise say it was left out.
 > - Do not edit inline `<script>` blocks: a Content-Security-Policy may pin their hash.
