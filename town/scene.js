@@ -17,7 +17,7 @@ const PLACES = {
   bench:       ["The Rickety Bench", "Vices, magnifiers, a phone taped to a stick.", [1030, 724]],
   guardhouse:  ["The Guardhouse", "A lantern, a ledger, one creaky gate.", [1215, 748]],
   house:       ["The House of Five Chairs", "A crooked house by a fire. Judge the other four, join a union or not.", [1060, 838]],
-  press:       ["The Update Board", "One change, five windows. Nothing is done until all five pass.", [1270, 950]],
+  press:       ["The Update Board", "One change, five windows. Nothing is done until all five pass.", [1284, 950]],
   "home-loud":   ["Rani's house", "Above the sweet shop. Painted five colours, soon six.", [1262, 522]],
   "home-motion": ["Flip's projection booth", "The old cinema. Something is always flickering.", [1428, 522]],
   "home-play":   ["Patch's workshop", "Under the bridge. It has a second door.", [1354, 858]],
@@ -269,9 +269,9 @@ function house() {
 }
 
 function press() {
-  return `<path d="M1222 930V898M1318 930V898" stroke="#5a3626" stroke-width="9" stroke-linecap="round"/>
-    <rect x="1202" y="826" width="136" height="80" rx="6" fill="#f4e4c1" stroke="#6b3f33" stroke-width="5"/>
-    <text id="press-head" x="1270" y="848" text-anchor="middle" font-size="14" font-weight="700" fill="#2a1c2e"></text>
+  return `<path d="M1236 930V898M1332 930V898" stroke="#5a3626" stroke-width="9" stroke-linecap="round"/>
+    <rect x="1216" y="826" width="136" height="80" rx="6" fill="#f4e4c1" stroke="#6b3f33" stroke-width="5"/>
+    <text id="press-head" x="1284" y="848" text-anchor="middle" font-size="14" font-weight="700" fill="#2a1c2e"></text>
     <g id="lamps"></g>`;
 }
 
@@ -301,7 +301,7 @@ function dressing() {
     <circle r="22" cy="-6" fill="#fbfcff" stroke="#8d96c8" stroke-width="2"/><circle r="15" cy="-36" fill="#fbfcff" stroke="#8d96c8" stroke-width="2"/>
     <path d="M-15-28q15 7 30 0l-2 8q-13 5-26 0z" fill="#d6336c"/><path d="M-13-48h26M-8-49v-14h16v14" stroke="#2a1c2e" stroke-width="4" fill="#2a1c2e"/>
     <circle cx="-5" cy="-39" r="2" fill="#2a1c2e"/><circle cx="5" cy="-39" r="2" fill="#2a1c2e"/><path d="M0-35l13 3-13 2z" fill="#ff8a2a"/></g>`;
-  const post = `<g transform="translate(1382 930)"><path d="M0 0v-52" stroke="#5a3626" stroke-width="6" stroke-linecap="round"/>
+  const post = `<g transform="translate(892 700)"><path d="M0 0v-52" stroke="#5a3626" stroke-width="6" stroke-linecap="round"/>
     <path d="M-30-52h52l8 8-8 8h-52z" fill="#f4e4c1" stroke="#6b3f33" stroke-width="2.500"/><text x="-4" y="-40" text-anchor="middle" font-size="11" font-weight="700" fill="#2a1c2e">this way</text>
     <path d="M-16 0h32" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`;
   return [[120, 938, 60], [700, 862, 70], [1190, 880, 90], [560, 604, 46], [1110, 800, 54], [300, 530, 40], [900, 640, 40], [1290, 930, 50], [760, 988, 80]].map(d => drift(...d)).join("")
@@ -334,7 +334,7 @@ function scene() {
     + place("guardhouse", guardhouse(), 1196, 554, "Guardhouse")
     + place("home-play", homePlay(), 1476, 862, "Patch’s workshop")
     + place("house", house(), 828, 950, "House of Five Chairs")
-    + place("press", press(), 1270, 792, "Update Board")
+    + place("press", press(), 1284, 792, "Update Board")
     + `<g class="place" data-id="picks" tabindex="0" role="button" aria-label="Open the picks wall"><g class="art">${picksWall()}</g>${sign(356, 804, "Who picked what")}</g>`
     + pine(690, 990, 1.1) + pine(30, 990, 1.4) + pine(1250, 1000, 1.2) + pine(1590, 1010, 1.3)
     + `<g id="walkers"></g><g id="bubbles"></g><g pointer-events="none">${flakes}</g>

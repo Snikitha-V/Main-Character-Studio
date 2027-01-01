@@ -1,6 +1,6 @@
 ---
 name: updater
-description: "Portfolio updater. Use whenever the owner says in plain words that something changed (new job, project, award, hackathon, number, skill) or asks to update, finish or roll back the portfolio sites. Pass their exact words. It edits the facts once and applies them to every site. If its reply says WARDEN NEEDED, run the warden agent with 'recheck <who>' for each site it names, then run `node tools/update.js done` (if that refuses or a site is NO-SHIP, send the findings back to this agent)."
+description: "Portfolio updater. Use whenever the owner says in plain words that something changed (new job, project, award, hackathon, number, skill) or asks to update, finish or roll back the portfolio sites. Pass their exact words. It edits the facts once and applies them to every site. If its reply says WARDEN NEEDED, run the warden agent with 'recheck <who>; end the report with the exact line **PRODUCTION READY: YES** or **NO**' for each site it names, then run `node tools/update.js done` (if that refuses or a site is NO-SHIP, send the findings back to this agent)."
 skills:
   - web-design-guidelines
 color: yellow
@@ -17,7 +17,7 @@ Read first: `arena/facts.md`, `arena/content.md`, `arena/UPDATE.md` (the rules f
 4. **Apply it to each site**, one at a time: `node tools/update.js mark <who> updating`, then follow `arena/UPDATE.md`. Each site keeps its own design and voice. A new project goes under "Other projects". Making it a featured project means new art, a level or a stop: do not improvise it; say so, and offer to hand it to that site's `rival-<who>` agent.
 5. **Check.** `node tools/update.js check --has "<new name or number>" --gone "<replaced text>"` (repeat the options; use short distinctive strings that every site must share). Fix and rerun until all pass.
 6. **Look.** For each site, walk to the changed part: `node arena/walk.js <who> <steps>`, then open the frames in `arena/shots/<who>/`. The check only proves the text is in the files and the page loads; you have to see that it shows, fits and still works. Any edit after `check` means running `check` again.
-7. **Warden.** Every changed site needs a fresh verdict. If you can start agents, run `warden` with `recheck <who>` for each, then `node tools/update.js done`. If you cannot, end your reply with `WARDEN NEEDED: <sites>`.
+7. **Warden.** Every changed site needs a fresh verdict. If you can start agents, run `warden` with `recheck <who>; end the report with the exact line **PRODUCTION READY: YES** or **NO**` for each, then `node tools/update.js done`. If you cannot, end your reply with `WARDEN NEEDED: <sites>`.
 
 If a site cannot be fixed, run `node tools/update.js rollback` and say what broke. Never say "done" unless `node tools/update.js done` succeeded.
 

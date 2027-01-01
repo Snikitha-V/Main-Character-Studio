@@ -207,7 +207,7 @@ function paint() {
   const u = state.update, lamps = $("#lamps");
   $("#press-head").textContent = u ? u.state : "no update yet";
   lamps.replaceChildren(...Object.keys(RIVALS).flatMap((who, i) => {
-    const x = 1222 + i * 24;
+    const x = 1236 + i * 24;
     return [el("circle", { cx: x, cy: 870, r: 9, fill: LAMP[u?.sites?.[who]?.state] || "#b9b2c4", stroke: "#3b2233", "stroke-width": 2 }),
       el("text", { x, y: 896, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: RIVALS[who].dark }, RIVALS[who].name[0])];
   }));

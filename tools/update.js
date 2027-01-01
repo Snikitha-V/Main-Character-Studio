@@ -58,8 +58,8 @@ async function inspect(browser, who) {
 const commands = {
   start(request) {
     if (!request) die('Say what changed: start "..."');
-    const dirty = git('status', '--porcelain', '--', ...CONTENT);
-    if (dirty) die(`Uncommitted changes in facts or sites. Commit or discard them first:\n${dirty}`);
+    const dirty = git('status', '--porcelain', '--', ...CONTENT, 'arena/checks'); // rollback restores these too
+    if (dirty) die(`Uncommitted changes in facts, sites or Warden reports. Commit or discard them first:\n${dirty}`);
     save({ request, state: 'editing', base: git('rev-parse', 'HEAD'), started: Date.now(),
       sites: Object.fromEntries(SITES.map(w => [w, { state: 'waiting', note: '' }])) });
     console.log('Started. Sites:', SITES.join(' '));
@@ -79,13 +79,15 @@ const commands = {
     const browser = await chromium.launch();
     u.state = 'checking';
     for (const who of SITES) {
-      u.sites[who] = { state: 'checking', note: '' };
+      const prev = u.sites[who];
+      u.sites[who] = { ...prev, state: 'checking', note: '' };
       save(u);
       const text = source(who);
       const bad = [...want['--has'].filter(t => !text.includes(t)).map(t => `missing "${t}"`),
         ...want['--gone'].filter(t => text.includes(t)).map(t => `still says "${t}"`),
         ...await inspect(browser, who)];
-      u.sites[who] = { state: bad.length ? 'broken' : 'checked', note: bad.slice(0, 3).join('; '), stamp: stamp(u, who) };
+      const now = stamp(u, who); // `at`: when this exact code was first checked; a verdict must be newer
+      u.sites[who] = { state: bad.length ? 'broken' : 'checked', note: bad.slice(0, 3).join('; '), stamp: now, at: prev.stamp === now ? prev.at : Date.now() };
       save(u);
       console.log(who, bad.length ? `BROKEN\n  ${bad.join('\n  ')}` : 'ok');
     }
@@ -105,7 +107,7 @@ const commands = {
       else if (s.stamp !== stamp(u, w)) blockers.push(`${w}: edited after its check, run check again`);
       else if (changed(u, w)) {
         const report = `arena/checks/warden-on-${w}.md`;
-        const fresh = fs.existsSync(report) && fs.statSync(report).mtimeMs > u.started;
+        const fresh = fs.existsSync(report) && fs.statSync(report).mtimeMs > s.at;
         const verdict = fresh && [...fs.readFileSync(report, 'utf8').matchAll(/PRODUCTION READY:\**\s*(YES|NO)\b/g)].pop();
         if (!verdict) blockers.push(`${w}: no Warden verdict for this update (warden: recheck ${w})`);
         else if (verdict[1] !== 'YES') {
