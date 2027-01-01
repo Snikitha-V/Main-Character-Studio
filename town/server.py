@@ -89,7 +89,11 @@ def state():
         if m and m.group(1) in WHO:
             union.append({"id": n, "who": m.group(1), "n": int(m.group(2)), "text": read(os.path.join(a, "union", n))})
     docs = [n for n in ("facts.md", "linkedin.md", "BRIEF.md", "TOWN.md") if os.path.isfile(os.path.join(a, n))]
-    return {"now": int(time.time()), "events": sorted(events, key=lambda e: (e["t"], e["id"])),
+    try:
+        update = json.loads(read(os.path.join(a, "update.json")))
+    except ValueError:
+        update = None  # no update yet, or half-written
+    return {"now": int(time.time()), "update": update, "events": sorted(events, key=lambda e: (e["t"], e["id"])),
             "forum": forum, "board": board, "checks": checks, "union": union, "entries": entries, "docs": docs}
 
 

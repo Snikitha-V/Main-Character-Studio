@@ -8,3 +8,5 @@ arena/shots/**
 !arena/shots/**/
 !arena/shots/**/*.js
 !arena/shots/**/*.py
+# progress of the latest update, read by the town
+arena/update.json

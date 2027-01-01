@@ -17,6 +17,7 @@ const PLACES = {
   bench:       ["The Rickety Bench", "Vices, magnifiers, a phone taped to a stick.", [1030, 724]],
   guardhouse:  ["The Guardhouse", "A lantern, a ledger, one creaky gate.", [1215, 748]],
   house:       ["The House of Five Chairs", "A crooked house by a fire. Judge the other four, join a union or not.", [1060, 838]],
+  press:       ["The Update Board", "One change, five windows. Nothing is done until all five pass.", [1270, 950]],
   "home-loud":   ["Rani's house", "Above the sweet shop. Painted five colours, soon six.", [1262, 522]],
   "home-motion": ["Flip's projection booth", "The old cinema. Something is always flickering.", [1428, 522]],
   "home-play":   ["Patch's workshop", "Under the bridge. It has a second door.", [1354, 858]],
@@ -267,6 +268,13 @@ function house() {
     <path class="flame" d="M1061 880q16 18 6 28q-12 8-17-6q0-10 11-22z" fill="#ffd25e" style="animation-delay:-.25s"/>`;
 }
 
+function press() {
+  return `<path d="M1222 930V898M1318 930V898" stroke="#5a3626" stroke-width="9" stroke-linecap="round"/>
+    <rect x="1202" y="826" width="136" height="80" rx="6" fill="#f4e4c1" stroke="#6b3f33" stroke-width="5"/>
+    <text id="press-head" x="1270" y="848" text-anchor="middle" font-size="14" font-weight="700" fill="#2a1c2e"></text>
+    <g id="lamps"></g>`;
+}
+
 function picksWall() {
   return `<rect x="78" y="818" width="556" height="158" rx="6" fill="#8e4f55" stroke="#3b2233" stroke-width="4"/>
     ${many(48, i => `<path d="M${90 + (i % 8) * 70 + ((i / 8) | 0) % 2 * 30} ${830 + ((i / 8) | 0) * 26}h26" stroke="#a8686a" stroke-width="3" stroke-linecap="round"/>`)}
@@ -326,6 +334,7 @@ function scene() {
     + place("guardhouse", guardhouse(), 1196, 554, "Guardhouse")
     + place("home-play", homePlay(), 1476, 862, "Patch’s workshop")
     + place("house", house(), 828, 950, "House of Five Chairs")
+    + place("press", press(), 1270, 792, "Update Board")
     + `<g class="place" data-id="picks" tabindex="0" role="button" aria-label="Open the picks wall"><g class="art">${picksWall()}</g>${sign(356, 804, "Who picked what")}</g>`
     + pine(690, 990, 1.1) + pine(30, 990, 1.4) + pine(1250, 1000, 1.2) + pine(1590, 1010, 1.3)
     + `<g id="walkers"></g><g id="bubbles"></g><g pointer-events="none">${flakes}</g>

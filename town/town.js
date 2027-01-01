@@ -164,6 +164,9 @@ const latestUnion = () => {
   return out;
 };
 
+const LAMP = { updating: "#ffc857", checking: "#ffc857", checked: "#8fc7ff", ok: "#4fc36a", broken: "#e0304e", restored: "#c7a0ff" };
+const LINE = { updating: "Updating my window.", checked: "My site passes its checks.", ok: "My site is ready.", broken: "Something broke on my site.", restored: "My site is back as it was." };
+
 function paint() {
   // Cards pinned on the Clocktower Board
   const pins = $("#pins");
@@ -200,6 +203,14 @@ function paint() {
       el("text", { x: 116, y: y + 2, "font-size": 14, "font-weight": 700, fill: RIVALS[who].dark }, RIVALS[who].name),
       el("text", { x: 214, y: y + 2, "font-size": 13, fill: "#2a1c2e" }, picks ? clip(picks, 66) : "nothing pinned yet"));
   });
+  // The Update Board: one lamp per site
+  const u = state.update, lamps = $("#lamps");
+  $("#press-head").textContent = u ? u.state : "no update yet";
+  lamps.replaceChildren(...Object.keys(RIVALS).flatMap((who, i) => {
+    const x = 1222 + i * 24;
+    return [el("circle", { cx: x, cy: 870, r: 9, fill: LAMP[u?.sites?.[who]?.state] || "#b9b2c4", stroke: "#3b2233", "stroke-width": 2 }),
+      el("text", { x, y: 896, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: RIVALS[who].dark }, RIVALS[who].name[0])];
+  }));
   // Who stands with whom
   const stands = latestUnion();
   for (const chair of svg.querySelectorAll(".chair")) {
@@ -223,8 +234,11 @@ async function poll() {
   try {
     const next = await (await fetch("/api/state")).json();
     const changed = JSON.stringify({ ...next, now: 0 }) !== JSON.stringify({ ...state, now: 0 });
+    // each rival speaks up when their own site changes state
+    const news = first ? [] : Object.entries(next.update?.sites || {}).filter(([w, s]) => walkers[w] && s.state !== state.update?.sites?.[w]?.state);
     state = next;
     if (changed || first) paint();
+    for (const [w, s] of news) if (LINE[s.state] && !walkers[w].busy) say(w, LINE[s.state]);
     const fresh = state.events.filter(e => !seen.has(e.id));
     fresh.forEach(e => seen.add(e.id));
     const posts = state.forum.filter(p => !seen.has(p.id));
@@ -330,7 +344,22 @@ const entryFold = who => {
 const each = f => Object.keys(RIVALS).map(f).filter(Boolean);
 const orNone = (items, text) => (items.length ? items : [none(text)]);
 
+function board() {
+  const u = state.update;
+  const ask = none("To change the sites, tell Claude Code in this folder what is new, for example: “Update my portfolio: I won …”. To undo the latest one: “Roll back the last update”.");
+  if (!u) return [none("No update yet."), ask];
+  const sites = each(w => {
+    const s = u.sites?.[w];
+    if (!s) return null;
+    const body = html("div", { className: "doc" }, html("p", { textContent: s.note || "No notes." }), html("p", {}, link(`/entries/${w}/`, "Open the site")));
+    if (s.stamp) body.append(html("img", { src: `/arena/shots/update/${w}-desk.png?v=${u.started}-${s.stamp}`, alt: `${RIVALS[w].name}’s site at the last check` }));
+    return fold(`${RIVALS[w].name}: ${s.state}`, body, s.state === "broken");
+  });
+  return [html("p", {}, html("b", { textContent: u.request }), ` (${u.state})`), ...sites, ask];
+}
+
 const DRAWERS = {
+  press: board,
   archive: () => orNone(state.docs.map(d => fold(d, fileDoc("/arena/" + d))), "The drawers are empty."),
   loft: () => orNone(each(entryFold), "No designs up here yet."),
   cafe: () => orNone(each(entryFold), "No code yet. The espresso machine is warming."),
